@@ -1,0 +1,11 @@
+#obl-script 1 world
+// Switches breakdowns off when a game starts. A loaded save enters STATE_WORLD_STARTUP again, so it is switched off there too.
+State STATE_WORLD_STARTUP
+	OnEntry
+		Function NoBreakDowns;
+	End
+	OnUpdate
+	End
+	OnExit
+	End
+End

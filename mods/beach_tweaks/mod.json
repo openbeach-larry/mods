@@ -1,0 +1,12 @@
+{
+  "format": "obl.mod",
+  "version": 1,
+  "id": "beach_tweaks",
+  "title": "Beach Tweaks",
+  "description": "A calmer resort: every day lasts 30 minutes of play, and buildings never break down.",
+  "mod_version": "1.0.0",
+  "packs": ["base", "l0"],
+  "scope": "world",
+  "engine_min": "1.14.0",
+  "license": "MIT"
+}
