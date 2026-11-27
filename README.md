@@ -1,6 +1,6 @@
-# Community Mods (unofficial)
+# Community Mods
 
-A community mod catalog for [OpenBeach](https://github.com/h4570/openbeach). It is **not** run, reviewed or endorsed by
+An unofficial community mod catalog for [OpenBeach](https://github.com/h4570/openbeach). It is **not** run, reviewed or endorsed by
 the OpenBeach project. Anyone can propose a mod with a pull request; maintainers review it, and every merge to `main`
 checks, packages and signs the catalog and publishes it here:
 

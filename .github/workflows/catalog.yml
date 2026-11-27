@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CATALOG_TITLE: Community Mods (unofficial)
+  CATALOG_TITLE: Community Mods
   CATALOG_URL: https://openbeach-larry.github.io/mods/catalog.json
   # The key players pin. A published catalog signed with any other key fails here instead of reaching them.
   CATALOG_PUBLIC_KEY: 06a123bc3a0f9683d8b54f927973fbd0c61c71f11770554af8be675f07f6ea3c
