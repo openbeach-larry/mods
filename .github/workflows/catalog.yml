@@ -1,0 +1,87 @@
+# Checks every mod, packages and signs the catalog, and publishes it to GitHub Pages.
+# Pull requests (and forks) get no CATALOG_SIGNING_KEY secret, so they only check with a throwaway key; only main publishes.
+name: catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CATALOG_TITLE: Community Mods (unofficial)
+  CATALOG_URL: https://openbeach-larry.github.io/mods/catalog.json
+  # The key players pin. A published catalog signed with any other key fails here instead of reaching them.
+  CATALOG_PUBLIC_KEY: 06a123bc3a0f9683d8b54f927973fbd0c61c71f11770554af8be675f07f6ea3c
+  # The OpenBeach release whose tools check and sign (a tag such as v1.14.0); empty takes the latest one.
+  OPENBEACH_RELEASE: ""
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      signed: ${{ steps.build.outputs.signed }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Get the OpenBeach release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p openbeach
+          gh release download ${OPENBEACH_RELEASE} --repo h4570/openbeach --pattern '*-linux-x86_64.tar.gz' --dir openbeach
+          tar -xzf openbeach/*.tar.gz -C openbeach --strip-components=1
+      - name: Check, package and sign
+        id: build
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          signed=false
+          key_env=CATALOG_SIGNING_KEY
+          if [ -n "$CATALOG_SIGNING_KEY" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            signed=true
+          else
+            echo "::notice::Not main or no signing key: the mods are checked with a throwaway key, nothing is published."
+            export THROWAWAY_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+            key_env=THROWAWAY_KEY
+          fi
+          if compgen -G 'mods/*/mod.json' > /dev/null; then
+            python3 openbeach/game/build_catalog.py --mods-dir mods --out-dir site --title "$CATALOG_TITLE" \
+              --url "$CATALOG_URL" --check-mods --game-dir openbeach/game/l0 --pack l0 --key-env "$key_env"
+          else
+            # build_catalog.py refuses an empty mods directory; an empty signed catalog keeps the address valid.
+            mkdir -p site
+            python3 -c 'import json, os; print(json.dumps({"format": "obl.mod_catalog", "version": 1, "title": os.environ["CATALOG_TITLE"], "mods": []}, sort_keys=True, separators=(",", ":")))' > empty.json
+            openbeach/game/obl_catalog_sign sign --input empty.json --output site/catalog.json --key-env "$key_env"
+            openbeach/game/obl_catalog_sign verify --input site/catalog.json --url "$CATALOG_URL"
+          fi
+          if [ "$signed" = true ]; then
+            openbeach/game/obl_catalog_sign verify --input site/catalog.json --url "$CATALOG_URL" --public-key "$CATALOG_PUBLIC_KEY"
+          fi
+          echo "signed=$signed" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.build.outputs.signed == 'true'
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.signed == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
