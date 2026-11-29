@@ -1,0 +1,15 @@
+{
+  "format": "obl.text_patch",
+  "version": 1,
+  "entries": {
+    "LARRY_STORM_SET": "After the Storm",
+    "LARRY_STORM_SET_DESC": "An extra campaign scenario. Complete the original finale to unlock it.",
+    "LARRY_STORM_TITLE": "13. After the Storm",
+    "LARRY_STORM_BRIEF": "The storm has passed, but the island has lost its power and its regular guests. The council gives you four days to reopen the resort and prove it can pay its way.",
+    "LARRY_STORM_GOAL_1": "Restore power, a hotel, toilets and a first-aid post.",
+    "LARRY_STORM_GOAL_2": "Host 60 guests at once with at least one cleaner and one mechanic on staff.",
+    "LARRY_STORM_GOAL_3": "Record at least 500 in resort income in one day.",
+    "LARRY_STORM_WON": "The council is keeping the resort open. The island is back on the holiday route.",
+    "LARRY_STORM_LOST": "The council's deadline has passed. The resort will stay closed."
+  }
+}

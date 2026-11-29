@@ -1,0 +1,12 @@
+{
+  "format": "obl.scenario_set",
+  "version": 1,
+  "id": "larry_after_the_storm",
+  "title": "LARRY_STORM_SET",
+  "description": "LARRY_STORM_SET_DESC",
+  "scenarios": [
+    { "scenario": "larry_after_the_storm_reopening" }
+  ],
+  "unlock": "all",
+  "requires_completed": ["s12"]
+}

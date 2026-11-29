@@ -1,0 +1,15 @@
+{
+  "format": "obl.text_patch",
+  "version": 1,
+  "entries": {
+    "LARRY_STORM_SET": "Dopo la tempesta",
+    "LARRY_STORM_SET_DESC": "Uno scenario extra della campagna. Si sblocca dopo il finale.",
+    "LARRY_STORM_TITLE": "13. Dopo la tempesta",
+    "LARRY_STORM_BRIEF": "La tempesta è passata, ma l'isola è rimasta senza corrente e senza i suoi ospiti abituali. Il consiglio ti dà quattro giorni per riaprire il villaggio e dimostrare che può mantenersi.",
+    "LARRY_STORM_GOAL_1": "Ripristina la corrente, un hotel, i bagni e un posto di pronto soccorso.",
+    "LARRY_STORM_GOAL_2": "Ospita 60 persone contemporaneamente e assumi almeno un addetto alle pulizie e un meccanico.",
+    "LARRY_STORM_GOAL_3": "Registra almeno 500 di entrate per il villaggio in una giornata.",
+    "LARRY_STORM_WON": "Il consiglio terrà aperto il villaggio. L'isola torna a essere una meta turistica.",
+    "LARRY_STORM_LOST": "Il termine fissato dal consiglio è scaduto. Il villaggio resterà chiuso."
+  }
+}

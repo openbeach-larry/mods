@@ -12,8 +12,9 @@ How to write a mod: the [OpenBeach modding docs](https://github.com/h4570/openbe
 3. **One directory per mod:** `mods/<id>/` with `mod.json` directly inside, the directory name equal to the `id`
    (lowercase letters, digits, `_`, `-`). Pick an id that is unlikely to clash with others, for example with your name as
    a prefix.
-4. **Checkable on L0:** list `l0` in `packs` (or `"pack": "l0"`) so the `catalog` check can run your mod on the free L0
-   pack. Say in the pull request how you tested it on the converted `base` pack, if it targets that too.
+4. **List and test the supported packs.** The catalog workflow checks mods that list `l0` against the free pack. For a
+   mod that uses the converted `base` pack, run the engine check and play the mod on an imported copy. Include the result
+   in the pull request.
 5. **No hidden behavior:** no network access, no obfuscated scripts, nothing the description does not mention.
 6. **Updates:** raise `mod_version` in `mod.json`. The catalog lists one version per mod.
 

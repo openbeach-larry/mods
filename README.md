@@ -21,8 +21,9 @@ If the game ever warns that this key changed, do not accept it unless this repos
 
 ## Adding a mod
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request that adds `mods/<your_mod_id>/`. The `catalog` check
-runs the engine's mod check on every mod; a pull request is merged only when it passes and a maintainer has reviewed it.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request that adds `mods/<your_mod_id>/`. The catalog workflow
+checks and packages the catalog and runs the engine check on mods that support L0. The maintainer reviews the test results
+for the packs a mod requires.
 
 ## Layout
 

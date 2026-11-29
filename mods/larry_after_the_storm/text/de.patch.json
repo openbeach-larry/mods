@@ -1,0 +1,15 @@
+{
+  "format": "obl.text_patch",
+  "version": 1,
+  "entries": {
+    "LARRY_STORM_SET": "Nach dem Sturm",
+    "LARRY_STORM_SET_DESC": "Ein zusätzliches Kampagnenszenario. Es wird nach dem Finale freigeschaltet.",
+    "LARRY_STORM_TITLE": "13. Nach dem Sturm",
+    "LARRY_STORM_BRIEF": "Der Sturm ist vorbei, doch der Insel fehlen Strom und Stammgäste. Der Inselrat gibt dir vier Tage, um die Ferienanlage wiederzueröffnen und ihre Wirtschaftlichkeit zu beweisen.",
+    "LARRY_STORM_GOAL_1": "Stelle Stromversorgung, Hotel, Toiletten und Erste-Hilfe-Station wieder her.",
+    "LARRY_STORM_GOAL_2": "Beherberge gleichzeitig 60 Gäste und beschäftige mindestens eine Reinigungskraft und einen Mechaniker.",
+    "LARRY_STORM_GOAL_3": "Erziele an einem Tag mindestens 500 Einnahmen für die Anlage.",
+    "LARRY_STORM_WON": "Der Inselrat hält die Anlage offen. Die Insel ist wieder ein Reiseziel.",
+    "LARRY_STORM_LOST": "Die Frist des Inselrats ist abgelaufen. Die Anlage bleibt geschlossen."
+  }
+}

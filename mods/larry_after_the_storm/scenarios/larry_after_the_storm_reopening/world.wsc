@@ -1,0 +1,94 @@
+#obl-script 1 world
+State STATE_WORLD_STARTUP
+    OnEntry
+        LoadScript BuilderLogic data/script/object/builder.lgc;
+        LoadScript CleanerLogic data/script/object/cleaner.lgc;
+        LoadScript MechanicLogic data/script/object/mechanic.lgc;
+        LoadScript GuestLogic data/script/object/guest.lgc;
+        LoadScript RepresentiveLogic data/script/object/representative.lgc;
+
+        Set PlayerCash 45000;
+        Set GameTime 8;
+        MoveCamera 3440 1080 0;
+        Create Building BUSSTOP 115 10 1;
+        Create Building BUILDERYARD 94 17 0;
+        Create Building REP 110 17 0;
+        Create Building COMPLAINTHUT 110 9 0;
+
+        Area Beach 1 107 55 101 52 119 52 101 58 119 58;
+        Area Sea 5 105 61 108 61 111 61 114 61 116 62 101 60 118 60 101 69 118 69;
+
+        BoatEntry 4080 560 6 -220 0;
+        BoatPoint 4080 560;
+        BoatPoint 3690 560 Unload;
+        BoatPoint 2780 560 Destroy;
+        BoatExit 2560 560 6 -220 0;
+
+        Weather HeavyRain Day 0 Time 0;
+        Weather Overcast Day 0 Time 16;
+        Weather Normal Day 1 Time 7;
+        Weather LightRain Day 2 Time 15;
+        Weather Normal Day 3 Time 7;
+        ChangeState STATE_WORLD_RUNGAME;
+    End
+End
+
+State STATE_WORLD_RUNGAME
+    OnUpdate
+        If ( Flag0 == 0 )
+            If ( BuildingCountHOTEL >= 1 )
+                Set Flag0 1;
+                BoatEvent Now 25;
+            End
+        End
+
+        If ( ScenarioObj0 == 0 )
+            If ( BuildingCountPOWERGEN >= 1 )
+                If ( BuildingCountHOTEL >= 1 )
+                    If ( BuildingCountLOO >= 1 )
+                        If ( BuildingCountFIRSTAID >= 1 )
+                            Set ScenarioObj0 1;
+                            Add PlayerCash 9000;
+                            BoatEvent Day+ 1 Time 10 50;
+                            BoatEvent Day+ 2 Time 10 55;
+                        End
+                    End
+                End
+            End
+        End
+
+        If ( ScenarioObj0 == 1 )
+            If ( GuestCount >= 60 )
+                If ( CleanerCount >= 1 )
+                    If ( MechanicCount >= 1 )
+                        Set ScenarioObj1 1;
+                    End
+                End
+            End
+        End
+
+        If ( IncomeToday >= 500 )
+            Set ScenarioObj2 1;
+        End
+
+        If ( GameDay >= 4 )
+            ShowMenu ScenarioLost LARRY_STORM_LOST;
+            ChangeState STATE_WORLD_AFTERGAME;
+            Function PauseGame;
+        Else
+            If ( ScenarioObj0 == 1 )
+                If ( ScenarioObj1 == 1 )
+                    If ( ScenarioObj2 == 1 )
+                        ShowMenu ScenarioWon LARRY_STORM_WON;
+                        Function UnlockNextScenario;
+                        ChangeState STATE_WORLD_AFTERGAME;
+                        Function PauseGame;
+                    End
+                End
+            End
+        End
+    End
+End
+
+State STATE_WORLD_AFTERGAME
+End

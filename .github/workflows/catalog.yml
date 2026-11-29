@@ -54,8 +54,15 @@ jobs:
             key_env=THROWAWAY_KEY
           fi
           if compgen -G 'mods/*/mod.json' > /dev/null; then
+            for manifest in mods/*/mod.json; do
+              if python3 -c 'import json, sys; m = json.load(open(sys.argv[1], encoding="utf-8")); sys.exit(0 if "l0" in m.get("packs", [m.get("pack")]) else 1)' "$manifest"; then
+                OBL_PACK=l0 openbeach/game/OpenBeach --game-dir openbeach/game/l0 --check-mods "${manifest%/mod.json}"
+              else
+                echo "::notice file=$manifest::Requires a separately verified pack. The catalog runner only has L0."
+              fi
+            done
             python3 openbeach/game/build_catalog.py --mods-dir mods --out-dir site --title "$CATALOG_TITLE" \
-              --url "$CATALOG_URL" --check-mods --game-dir openbeach/game/l0 --pack l0 --key-env "$key_env"
+              --url "$CATALOG_URL" --key-env "$key_env"
           else
             # build_catalog.py refuses an empty mods directory; an empty signed catalog keeps the address valid.
             mkdir -p site
