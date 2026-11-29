@@ -5,6 +5,7 @@
   "kind": "campaign",
   "title": "LARRY_STORM_TITLE",
   "description": "LARRY_STORM_BRIEF",
+  "objectives_title": "LARRY_STORM_HINT",
   "objectives": [
     { "text": "LARRY_STORM_GOAL_1" },
     { "text": "LARRY_STORM_GOAL_2" },

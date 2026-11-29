@@ -5,11 +5,12 @@
     "LARRY_STORM_SET": "Après la tempête",
     "LARRY_STORM_SET_DESC": "Un scénario bonus de la campagne, à débloquer après le dernier épisode.",
     "LARRY_STORM_TITLE": "13. Après la tempête",
-    "LARRY_STORM_BRIEF": "La tempête est passée, mais l'île a perdu son électricité et ses habitués. Le conseil te donne quatre jours pour rouvrir le complexe et prouver qu'il peut être rentable.",
-    "LARRY_STORM_GOAL_1": "Rétablis l'électricité, un hôtel, des toilettes et un poste de secours.",
-    "LARRY_STORM_GOAL_2": "Accueille 60 clients à la fois avec au moins un agent d'entretien et un mécanicien dans l'équipe.",
-    "LARRY_STORM_GOAL_3": "Enregistre au moins 500 de recettes pour le complexe en une journée.",
+    "LARRY_STORM_BRIEF": " La tempête est passée, mais l'île a perdu son électricité et ses habitués. Le conseil te donne quatre jours pour rouvrir le complexe et prouver qu'il peut être rentable.",
+    "LARRY_STORM_GOAL_1": "Rétablis courant, hôtel, WC et poste de secours.",
+    "LARRY_STORM_GOAL_2": "60 clients à la fois, un agent de ménage et un mécanicien.",
+    "LARRY_STORM_GOAL_3": "Obtiens au moins 500 de recettes en une journée.",
     "LARRY_STORM_WON": "Le conseil maintient le complexe ouvert. L'île redevient une destination de vacances.",
-    "LARRY_STORM_LOST": "Le délai fixé par le conseil est écoulé. Le complexe restera fermé."
+    "LARRY_STORM_LOST": "Le délai fixé par le conseil est écoulé. Le complexe restera fermé.",
+    "LARRY_STORM_HINT": " Le délai expire à minuit à la fin du quatrième jour."
   }
 }
