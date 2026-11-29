@@ -5,12 +5,12 @@
     "LARRY_STORM_SET": "Nach dem Sturm",
     "LARRY_STORM_SET_DESC": "Ein zusätzliches Kampagnenszenario. Es wird nach dem Finale freigeschaltet.",
     "LARRY_STORM_TITLE": "13. Nach dem Sturm",
-    "LARRY_STORM_BRIEF": " Der Sturm ist vorbei, doch der Insel fehlen Strom und Stammgäste. Der Inselrat gibt dir vier Tage, um die Ferienanlage wiederzueröffnen und ihre Wirtschaftlichkeit zu beweisen.",
-    "LARRY_STORM_GOAL_1": "Strom, Hotel, WCs und Sanitätsstation bereitstellen.",
-    "LARRY_STORM_GOAL_2": "Mind. 60 Gäste zugleich, Reinigungskraft und Mechaniker.",
-    "LARRY_STORM_GOAL_3": "Erziele mindestens 500 Einnahmen an einem Tag.",
+    "LARRY_STORM_BRIEF": " Das Hotel hat den Sturm überstanden. Jetzt fehlen die Urlauber. Der Inselrat gibt dir acht Tage, um sie zurückzugewinnen und Gewinn zu machen.",
+    "LARRY_STORM_GOAL_1": "Baue 16 verschiedene Gebäudetypen.",
+    "LARRY_STORM_GOAL_2": "Beherberge ab 20 Uhr 180 Gäste auf einmal.",
+    "LARRY_STORM_GOAL_3": "Erziele an zwei Tagen je 1200 Tagesgewinn.",
     "LARRY_STORM_WON": "Der Inselrat hält die Anlage offen. Die Insel ist wieder ein Reiseziel.",
     "LARRY_STORM_LOST": "Die Frist des Inselrats ist abgelaufen. Die Anlage bleibt geschlossen.",
-    "LARRY_STORM_HINT": " Die Frist endet um Mitternacht am vierten Tag."
+    "LARRY_STORM_HINT": " Der Tagesgewinn ist die Differenz zwischen Einnahmen und Kosten. Die Frist endet am achten Tag um Mitternacht."
   }
 }

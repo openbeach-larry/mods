@@ -5,12 +5,12 @@
     "LARRY_STORM_SET": "Po sztormie",
     "LARRY_STORM_SET_DESC": "Dodatkowy scenariusz kampanii. Odblokujesz go po ukończeniu finału.",
     "LARRY_STORM_TITLE": "13. Po sztormie",
-    "LARRY_STORM_BRIEF": " Sztorm minął, ale wyspa została bez prądu i stałych bywalców. Rada daje ci cztery dni na otwarcie kurortu i wykazanie, że potrafi na siebie zarobić.",
-    "LARRY_STORM_GOAL_1": "Przywróć zasilanie, hotel, toalety i punkt pierwszej pomocy.",
-    "LARRY_STORM_GOAL_2": "60 gości naraz, sprzątacz i mechanik w załodze.",
-    "LARRY_STORM_GOAL_3": "Osiągnij 500 przychodu w jeden dzień.",
+    "LARRY_STORM_BRIEF": " Hotel przetrwał sztorm, ale wyspa wypadła z tras biur podróży. Rada daje ci osiem dni, by goście znów chcieli tu nocować, a kurort zaczął zarabiać.",
+    "LARRY_STORM_GOAL_1": "Postaw 16 różnych typów budynków.",
+    "LARRY_STORM_GOAL_2": "Od godz. 20 miej naraz co najmniej 180 gości.",
+    "LARRY_STORM_GOAL_3": "Osiągnij 1200 zysku w dwa różne dni.",
     "LARRY_STORM_WON": "Rada postanowiła utrzymać kurort. Wyspa wraca na wakacyjną trasę.",
     "LARRY_STORM_LOST": "Termin wyznaczony przez radę minął. Kurort pozostanie zamknięty.",
-    "LARRY_STORM_HINT": " Termin upływa o północy na koniec czwartego dnia."
+    "LARRY_STORM_HINT": " Zysk to przychód po odjęciu kosztów danego dnia. Termin upływa o północy ósmego dnia."
   }
 }

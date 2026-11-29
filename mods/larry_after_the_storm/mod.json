@@ -4,7 +4,7 @@
   "id": "larry_after_the_storm",
   "title": "After the Storm",
   "description": "An extra campaign scenario that opens after the finale. Take over an island resort in the wake of a storm.",
-  "mod_version": "1.0.1",
+  "mod_version": "1.1.0",
   "pack": "base",
   "scope": "world",
   "engine_min": "1.16.0",

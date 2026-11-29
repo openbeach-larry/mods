@@ -5,12 +5,12 @@
     "LARRY_STORM_SET": "Dopo la tempesta",
     "LARRY_STORM_SET_DESC": "Uno scenario extra della campagna. Si sblocca dopo il finale.",
     "LARRY_STORM_TITLE": "13. Dopo la tempesta",
-    "LARRY_STORM_BRIEF": " La tempesta è passata, ma l'isola è rimasta senza corrente e senza i suoi ospiti abituali. Il consiglio ti dà quattro giorni per riaprire il villaggio e dimostrare che può mantenersi.",
-    "LARRY_STORM_GOAL_1": "Ripristina luce, hotel, bagni e pronto soccorso.",
-    "LARRY_STORM_GOAL_2": "60 ospiti insieme, un addetto alle pulizie e un meccanico.",
-    "LARRY_STORM_GOAL_3": "Incassa almeno 500 in una giornata.",
+    "LARRY_STORM_BRIEF": " L'albergo ha resistito alla tempesta, ma i turisti sono spariti. Il consiglio ti dà otto giorni per farli tornare e riportare i conti in attivo.",
+    "LARRY_STORM_GOAL_1": "Costruisci 16 tipi di edifici diversi.",
+    "LARRY_STORM_GOAL_2": "Ospita 180 turisti insieme dalle 20 in poi.",
+    "LARRY_STORM_GOAL_3": "Raggiungi 1200 di profitto in due giorni distinti.",
     "LARRY_STORM_WON": "Il consiglio terrà aperto il villaggio. L'isola torna a essere una meta turistica.",
     "LARRY_STORM_LOST": "Il termine fissato dal consiglio è scaduto. Il villaggio resterà chiuso.",
-    "LARRY_STORM_HINT": " Il termine scade alla mezzanotte del quarto giorno."
+    "LARRY_STORM_HINT": " Il profitto è dato dagli incassi meno le spese del giorno. Il termine scade a mezzanotte dell'ottavo giorno."
   }
 }

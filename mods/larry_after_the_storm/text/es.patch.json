@@ -5,12 +5,12 @@
     "LARRY_STORM_SET": "Tras la tormenta",
     "LARRY_STORM_SET_DESC": "Un escenario extra de la campaña. Se desbloquea al completar el final.",
     "LARRY_STORM_TITLE": "13. Tras la tormenta",
-    "LARRY_STORM_BRIEF": " Ha pasado la tormenta, pero la isla se ha quedado sin electricidad y sin sus visitantes habituales. El consejo te da cuatro días para reabrir el complejo y demostrar que puede mantenerse.",
-    "LARRY_STORM_GOAL_1": "Recupera luz, hotel, baños y primeros auxilios.",
-    "LARRY_STORM_GOAL_2": "60 huéspedes a la vez, un limpiador y un mecánico.",
-    "LARRY_STORM_GOAL_3": "Consigue al menos 500 de ingresos del complejo en un día.",
+    "LARRY_STORM_BRIEF": " El hotel resistió la tormenta, pero los turistas dejaron de venir. El consejo te da ocho días para que vuelvan a alojarse aquí y el complejo sea rentable.",
+    "LARRY_STORM_GOAL_1": "Construye 16 tipos de edificios distintos.",
+    "LARRY_STORM_GOAL_2": "Reúne a 180 huéspedes a partir de las 20 h.",
+    "LARRY_STORM_GOAL_3": "Logra 1200 de beneficio en dos días distintos.",
     "LARRY_STORM_WON": "El consejo mantendrá abierto el complejo. La isla vuelve al mapa turístico.",
     "LARRY_STORM_LOST": "El plazo del consejo ha terminado. El complejo seguirá cerrado.",
-    "LARRY_STORM_HINT": " El plazo acaba a medianoche del cuarto día."
+    "LARRY_STORM_HINT": " El beneficio son los ingresos menos los gastos del día. El plazo acaba a medianoche del octavo día."
   }
 }

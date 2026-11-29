@@ -16,8 +16,14 @@
   "catalog": "catalog/index.json",
   "guests": "campaign_12",
   "available_buildings": [
-    "builderyard", "powergen", "rep", "hotel", "loo", "handyman",
-    "cleanershack", "firstaid", "softdrnk", "cafe1", "beachbar", "fastfood", "arcade"
+    "builderyard", "powergen", "hotel", "accomblk", "rep", "handyman",
+    "cleanershack", "loo", "firstaid", "baywatch", "security_post", "watercln",
+    "genstore", "souvshop", "softdrnk", "fastfood", "icestall", "cafe1", "cafe2",
+    "beachbar", "barbecue", "bar1", "bar2", "restrnt1", "restrnt2", "cocktail",
+    "club1", "club2", "mainpool", "poolbar", "funpool", "jacuzzi", "bchshwr",
+    "beachhut", "eqpthire", "beachdisco", "arcade", "stage", "casino",
+    "njpedloehire", "windsurfinghire", "njfishingtrips", "njjetskihire",
+    "njspdboathire", "partyboat"
   ],
   "tilesets": { "pavement": "pathtile_11", "beach_edge": "pathtile_11b" },
   "radar": { "image": "scanner12", "pos": [5, 0] },
