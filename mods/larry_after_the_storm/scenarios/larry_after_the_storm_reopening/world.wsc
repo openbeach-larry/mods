@@ -31,7 +31,7 @@ State STATE_WORLD_STARTUP
         Set Var1 99;
         Set GameTime 8;
         MoveCamera 3440 1080 0;
-        Create Building BUSSTOP 115 10 1;
+        Create Building BUSSTOP 117 9 1;
         Create Building BUILDERYARD 94 17 0;
         Create Building HOTEL 104 29 0;
         Create Building ACCOMBLK 85 26 0;
@@ -53,11 +53,11 @@ State STATE_WORLD_STARTUP
         CircuitPoint PowerBoat 99 84;
         CircuitPoint PowerBoat 111 76;
 
-        BoatEntry 4080 560 6 -220 0;
-        BoatPoint 4080 560;
-        BoatPoint 3690 560 Unload;
-        BoatPoint 2780 560 Destroy;
-        BoatExit 2560 560 6 -220 0;
+        BoatEntry 4095 811 7 -160 -160;
+        BoatPoint 4082 811;
+        BoatPoint 3769 502 Unload;
+        BoatPoint 3265 11 Destroy;
+        BoatExit 3105 -149 7 -160 -160;
 
         Weather HeavyRain Day 0 Time 0;
         Weather Overcast Day 0 Time 16;
