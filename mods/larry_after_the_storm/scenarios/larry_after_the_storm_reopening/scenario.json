@@ -32,6 +32,6 @@
     "load": { "sprite": "ui3_fe_is_pics_small", "frame": 11 },
     "save": { "sprite": "ui3_fe_is_pics_small", "frame": 11 }
   },
-  "progress_dialog": "Scenario12Progress",
+  "progress_dialog": "AfterStormProgress",
   "script": "world.wsc"
 }

@@ -1,0 +1,10 @@
+{
+  "format": "obl.gui_patch",
+  "version": 1,
+  "ops": [
+    {
+      "op": "add_dialog",
+      "dialog": "DialogItem AfterStormProgress(0, 0, 93, 59, CLEAR, 24, 0)\n{\n    Image(2, 1, 29, 17, ui3_progress_i_building, LARRY_STORM_GOAL_1)\n    Variable(30, 2, 53, 17, BUILDING_DIFF_CONSTRUCTED, 0, 0, 4, LARRY_STORM_GOAL_1)\n    Text(54, 2, 78, 17, LARRY_STORM_PROGRESS_BUILDINGS, 0, 0, 2)\n    VariableImage(80, 2, 93, 17, OBJ_MARK_0, LARRY_STORM_GOAL_1)\n    Image(2, 21, 29, 37, ui3_progress_i_people, LARRY_STORM_GOAL_2)\n    Variable(30, 22, 53, 37, NumGuests, 0, 0, 4, LARRY_STORM_GOAL_2)\n    Text(54, 22, 78, 37, LARRY_STORM_PROGRESS_GUESTS, 0, 0, 2)\n    VariableImage(80, 22, 93, 37, OBJ_MARK_1, LARRY_STORM_GOAL_2)\n    Image(2, 41, 29, 57, ui3_progress_i_money, LARRY_STORM_GOAL_3)\n    VariableImage(35, 42, 49, 57, OBJ_MARK_3, LARRY_STORM_PROFIT_FIRST)\n    VariableImage(50, 42, 64, 57, OBJ_MARK_2, LARRY_STORM_GOAL_3)\n    Text(65, 42, 93, 57, LARRY_STORM_PROGRESS_DAYS, 0, 0, 2)\n}"
+    }
+  ]
+}
