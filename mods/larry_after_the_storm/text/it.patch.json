@@ -2,6 +2,10 @@
   "format": "obl.text_patch",
   "version": 1,
   "entries": {
+    "LARRY_STORM_PROGRESS_BUILDINGS": "/16",
+    "LARRY_STORM_PROGRESS_GUESTS": "/180",
+    "LARRY_STORM_PROGRESS_DAYS": "Giorni",
+    "LARRY_STORM_PROFIT_FIRST": "Primo giorno con 1.200 di utile.",
     "LARRY_STORM_SET": "Dopo la tempesta",
     "LARRY_STORM_SET_DESC": "Uno scenario extra della campagna. Si sblocca dopo il finale.",
     "LARRY_STORM_TITLE": "13. Dopo la tempesta",

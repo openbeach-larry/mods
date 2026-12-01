@@ -28,7 +28,6 @@ State STATE_WORLD_STARTUP
         Set EventActiveWETTSHIRT 1;
 
         Set PlayerCash 95000;
-        Set Var1 99;
         Set GameTime 8;
         MoveCamera 3440 1080 0;
         Create Building BUSSTOP 117 9 1;
@@ -100,15 +99,24 @@ State STATE_WORLD_RUNGAME
             End
         End
 
-        // Remember the last qualifying day so a single profitable afternoon counts once.
-        If ( ProfitToday >= 1200 )
-            If ( Var1 != GameDay )
-                Set Var1 GameDay;
-                Add Var0 1;
-                If ( Var0 >= 2 )
-                    Set ScenarioObj2 1;
+        If ( ScenarioObj2 == 0 )
+            If ( ProfitToday >= 1200 )
+                If ( Var0 == 0 )
+                    Set Var1 GameDay;
+                    Set Var0 1;
+                Else
+                    // Var1 is the saved day that already earned the first mark.
+                    If ( GameDay > Var1 )
+                        Set Var0 2;
+                        Set ScenarioObj2 1;
+                    End
                 End
             End
+        End
+
+        // Derive the first-day mark from the existing saved counter.
+        If ( Var0 >= 1 )
+            Set ScenarioObj3 1;
         End
 
         If ( GameDay >= 8 )

@@ -2,6 +2,10 @@
   "format": "obl.text_patch",
   "version": 1,
   "entries": {
+    "LARRY_STORM_PROGRESS_BUILDINGS": "/16",
+    "LARRY_STORM_PROGRESS_GUESTS": "/180",
+    "LARRY_STORM_PROGRESS_DAYS": "Dni",
+    "LARRY_STORM_PROFIT_FIRST": "Pierwszy dzień z zyskiem 1200.",
     "LARRY_STORM_SET": "Po sztormie",
     "LARRY_STORM_SET_DESC": "Dodatkowy scenariusz kampanii. Odblokujesz go po ukończeniu finału.",
     "LARRY_STORM_TITLE": "13. Po sztormie",
