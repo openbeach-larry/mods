@@ -1,0 +1,14 @@
+#obl-script 1 world
+// Switches breakdowns off unless the player turned them on for this game. A loaded save enters STATE_WORLD_STARTUP again and
+// reads the value that save recorded.
+State STATE_WORLD_STARTUP
+	OnEntry
+		If ( ModOption.breakdowns == 0 )
+			Function NoBreakDowns;
+		End
+	End
+	OnUpdate
+	End
+	OnExit
+	End
+End
