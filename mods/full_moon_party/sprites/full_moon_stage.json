@@ -51,12 +51,12 @@
       "directions": 4,
       "frames": 1,
       "size": [
-        458,
-        344
+        560,
+        400
       ],
       "hotspot": [
-        -229,
-        -336
+        -280,
+        -370
       ],
       "sheets": [
         "full_moon_stage/lightmap_1.png"
@@ -87,8 +87,8 @@
   ],
   "depth_extents": [
     243,
+    243,
     255,
-    255,
-    243
+    255
   ]
 }

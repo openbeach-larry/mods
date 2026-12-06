@@ -1,12 +1,15 @@
 #obl-script 1 object
 
-// Guests visiting the Full Moon Stage walk onto the dance floor, dance through
-// several Beach Life dance animations, and then finish the visit normally.
+// Guests visiting the Full Moon Stage walk up onto the wooden dance floor (the
+// "built" tiles of the stage footprint, like the Beach Disco floor), dance
+// through several Beach Life dance animations in view, and then finish the
+// visit normally, inside the 60-second limit of a building use script.
 
 State STATE_FM_ENTER_FLOOR
 	OnEntry
-		Message MT_MOVE_INSIDE_BUILDING Me DestObject 0;
-		Message MT_FM_DONE Me 0 0 Time 25;
+		Function GotoDancePoint;
+		PlayAnimation WalkAnimation;
+		Message MT_FM_DONE Me 0 0 Time 14;
 	End
 	Message MT_MOVEIMHERE
 		OnReceipt
@@ -22,7 +25,8 @@ End
 
 State STATE_FM_DANCE_LOOP
 	OnEntry
-		Message MT_FM_DONE Me 0 0 Time 45;
+		Set MyDir RandDWORD8;
+		Message MT_FM_DONE Me 0 0 Time 44;
 		Message MT_FM_NEXT_MOVE Me 0 0;
 	End
 	Message MT_FM_NEXT_MOVE

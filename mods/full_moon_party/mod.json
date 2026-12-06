@@ -8,6 +8,7 @@
   "packs": ["base"],
   "scope": "world",
   "engine_min": "1.18.0",
+  "api": 1,
   "license": "CC-BY-4.0",
   "world_actions": [
     { "id": "open_menu", "min": 0, "max": 0 },

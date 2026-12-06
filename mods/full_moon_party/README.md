@@ -9,7 +9,7 @@ Host unforgettable night beach parties on your island resort.
 
 ## How to Play
 
-1. **Build the Full Moon Stage** — Found in the **Leisure** build panel once your resort has a Rep Office (or immediately in Sandbox). It seats up to 60 dancing guests on the beach or land.
+1. **Build the Full Moon Stage** — Found in the **Leisure** build panel once your resort has a Rep Office (or immediately in Sandbox). Up to 60 guests at a time climb onto its wooden dance floor and dance under the stage lights.
 2. **Open the Full Moon Party Planner** — Click the Full Moon button on the bottom HUD bar.
 3. **Choose a Start Hour & Tier** — Pick a start hour (`20:00`–`23:00`) and book one of three party tiers:
    - **Small Party ($1,500, 2 hours):** Moderate fireworks, +10% guest happiness, +8% attractiveness, +6% variety, and +15% arrivals the next day.
@@ -24,5 +24,6 @@ Host unforgettable night beach parties on your island resort.
 
 ## Notes
 
+- The stage is lit at night like the game's own buildings. The fireworks are drawn by a presentation script (`scripts/presentation/fireworks.lua`, mod API 1) after the night lighting, so they shine at full brightness above the stage.
 - Custom party music is optional; the mod currently cues a standard night playlist track (`night1.mp3`) when a party starts.
 - All artwork, sprites, scripts, and data in this mod are original and licensed under `CC-BY-4.0`.

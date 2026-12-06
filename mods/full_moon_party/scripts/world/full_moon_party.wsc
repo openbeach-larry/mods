@@ -143,31 +143,12 @@ State STATE_IDLE
 						Function ChangeSelectedGuestsDesire;
 						Set ModVar.full_moon_party.last_guests Result;
 
-						// Opening fireworks & moonlight atmosphere
+						// Stage lights. The fireworks are drawn by scripts/presentation/fireworks.lua
+						// after the night lighting, so they shine at full brightness.
 						Set Arg1 "full_moon_stage_lights";
 						Set Arg2 ModVar.stage_id;
 						Set Arg3 55;
 						Function PlayEffectOn;
-
-						Set Arg1 "full_moon_fw_gold";
-						Set Arg2 ModVar.stage_id;
-						Set Arg3 16;
-						Function PlayEffectOn;
-
-						Set Arg1 "full_moon_fw_cyan";
-						Set Arg2 ModVar.stage_id;
-						Set Arg3 20;
-						Function PlayEffectOn;
-
-						Set Arg1 "full_moon_fw_magenta";
-						Set Arg2 ModVar.stage_id;
-						Set Arg3 24;
-						Function PlayEffectOn;
-
-						Set Arg1 "283088";
-						Set Arg2 0.10;
-						Set Arg3 58;
-						Function TintScreen;
 
 						Set Arg1 "ffe080";
 						Set Arg2 0.32;
@@ -293,7 +274,7 @@ State STATE_PARTY_ACTIVE
 				Set ModVar.full_moon_party.last_guests Result;
 			End
 
-			// Randomized firework show using RandomInt
+			// Stage lights each hour, with a colour flash for the overlay's volleys
 			Set Arg1 3;
 			Function RandomInt;
 			Set Var1 Result;
@@ -305,71 +286,18 @@ State STATE_PARTY_ACTIVE
 				Function PlayEffectOn;
 
 				If ( Var1 == 0 )
-					Set Arg1 "full_moon_fw_gold";
-					Set Arg2 ModVar.stage_id;
-					Set Arg3 18;
-					Function PlayEffectOn;
 					Set Arg1 "ffd860";
-					Set Arg2 0.28;
-					Set Arg3 2;
-					Function FlashScreen;
 				End
 				If ( Var1 == 1 )
-					Set Arg1 "full_moon_fw_cyan";
-					Set Arg2 ModVar.stage_id;
-					Set Arg3 18;
-					Function PlayEffectOn;
 					Set Arg1 "40e8ff";
-					Set Arg2 0.28;
-					Set Arg3 2;
-					Function FlashScreen;
 				End
 				If ( Var1 == 2 )
-					Set Arg1 "full_moon_fw_magenta";
-					Set Arg2 ModVar.stage_id;
-					Set Arg3 18;
-					Function PlayEffectOn;
 					Set Arg1 "ff50c8";
-					Set Arg2 0.28;
-					Set Arg3 2;
-					Function FlashScreen;
 				End
-
-				// Big and Legendary parties fire additional distinct bursts
-				If ( ModVar.full_moon_party.tier >= 2 )
-					If ( Var1 == 0 )
-						Set Arg1 "full_moon_fw_cyan";
-					End
-					If ( Var1 == 1 )
-						Set Arg1 "full_moon_fw_magenta";
-					End
-					If ( Var1 == 2 )
-						Set Arg1 "full_moon_fw_gold";
-					End
-					Set Arg2 ModVar.stage_id;
-					Set Arg3 22;
-					Function PlayEffectOn;
-				End
-				If ( ModVar.full_moon_party.tier >= 3 )
-					If ( Var1 == 0 )
-						Set Arg1 "full_moon_fw_magenta";
-					End
-					If ( Var1 == 1 )
-						Set Arg1 "full_moon_fw_gold";
-					End
-					If ( Var1 == 2 )
-						Set Arg1 "full_moon_fw_cyan";
-					End
-					Set Arg2 ModVar.stage_id;
-					Set Arg3 26;
-					Function PlayEffectOn;
-				End
+				Set Arg2 0.22;
+				Set Arg3 2;
+				Function FlashScreen;
 			End
-
-			Set Arg1 "283088";
-			Set Arg2 0.10;
-			Set Arg3 58;
-			Function TintScreen;
 
 			// Side effect 3: Rowdy fights among boozers (mitigated by security guards)
 			Set Var4 ModVar.full_moon_party.tier;
@@ -448,20 +376,8 @@ State STATE_PARTY_ACTIVE
 				Set ModVar.full_moon_party.last_bonus 50;
 			End
 
-			// Finale fireworks
+			// Finale
 			If ( ModVar.has_stage == 1 )
-				Set Arg1 "full_moon_fw_gold";
-				Set Arg2 ModVar.stage_id;
-				Set Arg3 12;
-				Function PlayEffectOn;
-				Set Arg1 "full_moon_fw_cyan";
-				Set Arg2 ModVar.stage_id;
-				Set Arg3 14;
-				Function PlayEffectOn;
-				Set Arg1 "full_moon_fw_magenta";
-				Set Arg2 ModVar.stage_id;
-				Set Arg3 16;
-				Function PlayEffectOn;
 				Set Arg1 "FM_MSG_PARTY_END";
 				Set Arg2 ModVar.stage_id;
 				Function NotifyPlayer;
