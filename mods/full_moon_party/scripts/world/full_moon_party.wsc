@@ -2,11 +2,11 @@
 
 // Full Moon Party world script.
 // Players build a Full Moon Stage, pick a start hour (20:00..23:00), and book
-// a Small ($1,500), Big ($3,500), or Legendary ($7,000) beach party.
+// a Small ($1,200), Big ($2,800), or Legendary ($5,500) beach party.
 // At party hour, guests surge to the stage to dance under fireworks and
 // moonlight lighting. Side effects (litter, illness, rowdy fights, equipment
 // breakdowns) use RandomInt and are mitigated by cleaners, security, and
-// mechanics. Benefits (happiness, attractiveness, variety, next-day arrival
+// mechanics. Benefits (happiness, attractiveness, variety, multi-day arrival
 // bonus) and a morning report arrive after the party.
 
 State STATE_WORLD_STARTUP
@@ -55,12 +55,12 @@ State STATE_IDLE
 				Function NotifyPlayer;
 			Else
 				Set Var9 Result;
-				Set Var0 1500;
+				Set Var0 1200;
 				If ( EventValue == 2 )
-					Set Var0 3500;
+					Set Var0 2800;
 				End
 				If ( EventValue == 3 )
-					Set Var0 7000;
+					Set Var0 5500;
 				End
 				If ( PlayerCash < Var0 )
 					Set Arg1 "FM_MSG_NO_CASH";
@@ -85,12 +85,12 @@ State STATE_IDLE
 
 	OnEvent ModAction cancel_party
 		If ( ModVar.full_moon_party.status == 1 )
-			Set Var0 750;
+			Set Var0 600;
 			If ( ModVar.full_moon_party.tier == 2 )
-				Set Var0 1750;
+				Set Var0 1400;
 			End
 			If ( ModVar.full_moon_party.tier == 3 )
-				Set Var0 3500;
+				Set Var0 2750;
 			End
 			// Notify before BookCost/BookIncome writes Arg2
 			Set Arg1 "FM_MSG_CANCELLED";
@@ -116,6 +116,7 @@ State STATE_IDLE
 					If ( Result < 0 )
 						Set ModVar.full_moon_party.status 0;
 						Set ModVar.full_moon_party.tier 0;
+						Set ModVar.full_moon_party.party_day 0;
 						Set Arg1 "FM_MSG_STAGE_GONE";
 						Function NotifyPlayer;
 					Else
@@ -214,72 +215,76 @@ State STATE_PARTY_ACTIVE
 	End
 
 	OnEvent HourStarted
-		Minus ModVar.hours_left 1;
-
 		Set Arg1 "full_moon_stage";
 		Function FindBuildingByKey;
-		If ( Result >= 0 )
+		If ( Result < 0 )
+			Set ModVar.has_stage 0;
+			Set ModVar.full_moon_party.status 0;
+			Set ModVar.full_moon_party.tier 0;
+			Set ModVar.full_moon_party.party_day 0;
+			Set ModVar.hours_left 0;
+			Set Arg1 "FM_MSG_STAGE_GONE";
+			Function NotifyPlayer;
+			ChangeState STATE_IDLE;
+		Else
 			Set ModVar.stage_id Result;
 			Set ModVar.has_stage 1;
-		Else
-			Set ModVar.has_stage 0;
-		End
+			Minus ModVar.hours_left 1;
 
-		If ( ModVar.hours_left > 0 )
-			// Side effects with optional Arg2..Arg4 run FIRST while Arg2..Arg4 are unset.
+			If ( ModVar.hours_left > 0 )
+				// Side effects with optional Arg2..Arg4 run FIRST while Arg2..Arg4 are unset.
 
-			// Side effect 1: Party litter (mitigated by cleaners)
-			Set Var2 ModVar.full_moon_party.tier;
-			Multiply Var2 4;
-			Set Var3 CleanerCount;
-			Multiply Var3 2;
-			If ( Var2 > Var3 )
-				Minus Var2 Var3;
-			Else
-				Set Var2 1;
-			End
-			Set Arg1 3;
-			Function RandomInt;
-			Add Var2 Result;
-			If ( Var2 > 15 )
-				Set Var2 15;
-			End
-			Set Arg1 Var2;
-			Function SpawnLitter;
-			Add ModVar.full_moon_party.last_litter Result;
+				// Side effect 1: Party litter (mitigated by cleaners)
+				Set Var2 ModVar.full_moon_party.tier;
+				Multiply Var2 4;
+				Set Var3 CleanerCount;
+				Multiply Var3 2;
+				If ( Var2 > Var3 )
+					Minus Var2 Var3;
+				Else
+					Set Var2 1;
+				End
+				Set Arg1 3;
+				Function RandomInt;
+				Add Var2 Result;
+				If ( Var2 > 15 )
+					Set Var2 15;
+				End
+				Set Arg1 Var2;
+				Function SpawnLitter;
+				Add ModVar.full_moon_party.last_litter Result;
 
-			// Side effect 2: Equipment wear on Big/Legendary (mitigated by mechanics)
-			If ( ModVar.full_moon_party.tier >= 2 )
-				Set Var7 ModVar.full_moon_party.tier;
-				Multiply Var7 20;
-				Set Var8 MechanicCount;
-				Multiply Var8 10;
-				If ( Var7 > Var8 )
-					Minus Var7 Var8;
-					Set Arg1 100;
-					Function RandomInt;
-					If ( Result < Var7 )
-						Set Arg1 1;
-						Function DamageRandomBuildings;
-						Add ModVar.full_moon_party.last_broken Result;
+				// Side effect 2: Equipment wear on Big/Legendary (mitigated by mechanics)
+				If ( ModVar.full_moon_party.tier >= 2 )
+					Set Var7 ModVar.full_moon_party.tier;
+					Multiply Var7 20;
+					Set Var8 MechanicCount;
+					Multiply Var8 10;
+					If ( Var7 > Var8 )
+						Minus Var7 Var8;
+						Set Arg1 100;
+						Function RandomInt;
+						If ( Result < Var7 )
+							Set Arg1 1;
+							Function DamageRandomBuildings;
+							Add ModVar.full_moon_party.last_broken Result;
+						End
 					End
 				End
-			End
 
-			// Keep all guests dancing at the stage (default selection = all guests)
-			Set Arg1 "full_moon_party";
-			Set Arg2 0.55;
-			Function ChangeSelectedGuestsDesire;
-			If ( Result > ModVar.full_moon_party.last_guests )
-				Set ModVar.full_moon_party.last_guests Result;
-			End
+				// Keep all guests dancing at the stage (default selection = all guests)
+				Set Arg1 "full_moon_party";
+				Set Arg2 0.55;
+				Function ChangeSelectedGuestsDesire;
+				If ( Result > ModVar.full_moon_party.last_guests )
+					Set ModVar.full_moon_party.last_guests Result;
+				End
 
-			// Stage lights each hour, with a colour flash for the overlay's volleys
-			Set Arg1 3;
-			Function RandomInt;
-			Set Var1 Result;
+				// Stage lights each hour, with a colour flash for the overlay's volleys
+				Set Arg1 3;
+				Function RandomInt;
+				Set Var1 Result;
 
-			If ( ModVar.has_stage == 1 )
 				Set Arg1 "full_moon_stage_lights";
 				Set Arg2 ModVar.stage_id;
 				Set Arg3 55;
@@ -297,107 +302,116 @@ State STATE_PARTY_ACTIVE
 				Set Arg2 0.22;
 				Set Arg3 2;
 				Function FlashScreen;
-			End
 
-			// Side effect 3: Rowdy fights among boozers (mitigated by security guards)
-			Set Var4 ModVar.full_moon_party.tier;
-			Multiply Var4 30;
-			Set Var5 SecurityCount;
-			Multiply Var5 15;
-			If ( Var4 > Var5 )
-				Minus Var4 Var5;
-				Set Arg1 100;
-				Function RandomInt;
-				If ( Result < Var4 )
-					Set Arg1 "mboozer";
-					Function SelectGuests;
-					Set Arg1 "FIGHT";
-					Set Arg2 0.35;
-					Function ChangeSelectedGuestsDesire;
-					If ( Result > 0 )
-						Add ModVar.full_moon_party.last_fights 1;
+				// Side effect 3: Rowdy fights among boozers (mitigated by security guards)
+				Set Var4 ModVar.full_moon_party.tier;
+				Multiply Var4 30;
+				Set Var5 SecurityCount;
+				Multiply Var5 15;
+				If ( Var4 > Var5 )
+					Minus Var4 Var5;
+					Set Arg1 100;
+					Function RandomInt;
+					If ( Result < Var4 )
+						Set Arg1 "mboozer";
+						Function SelectGuests;
+						Set Arg1 "FIGHT";
+						Set Arg2 0.35;
+						Function ChangeSelectedGuestsDesire;
+						If ( Result > 0 )
+							Add ModVar.full_moon_party.last_fights 1;
+						End
 					End
 				End
-			End
 
-			// Side effect 4: Overindulgence illness among boozers
-			Set Var6 ModVar.full_moon_party.tier;
-			Multiply Var6 18;
-			Set Arg1 100;
-			Function RandomInt;
-			If ( Result < Var6 )
-				Set Arg1 2;
-				Function RandomInt;
-				If ( Result == 0 )
-					Set Arg1 "mboozer";
-				Else
-					Set Arg1 "fboozer";
+				// Side effect 4: Overindulgence illness on Big/Legendary (mitigated by security)
+				If ( ModVar.full_moon_party.tier >= 2 )
+					Set Var6 ModVar.full_moon_party.tier;
+					Multiply Var6 12;
+					Set Var7 SecurityCount;
+					Multiply Var7 8;
+					If ( Var6 > Var7 )
+						Minus Var6 Var7;
+						Set Arg1 100;
+						Function RandomInt;
+						If ( Result < Var6 )
+							Set Arg1 2;
+							Function RandomInt;
+							If ( Result == 0 )
+								Set Arg1 "mboozer";
+							Else
+								Set Arg1 "fboozer";
+							End
+							Function SelectGuests;
+							Function MakeGuestsIll;
+							Add ModVar.full_moon_party.last_ill Result;
+						End
+					End
 				End
-				Function SelectGuests;
-				Function MakeGuestsIll;
-				Add ModVar.full_moon_party.last_ill Result;
-			End
-		Else
-			// Party finale: benefits on all guests (default selection = all guests)
-			If ( ModVar.full_moon_party.tier == 1 )
-				Set Arg1 0.10;
-				Function ChangeSelectedGuestsHappiness;
-				Set Arg1 "attractiveness";
-				Set Arg2 0.08;
-				Function ChangeSelectedGuestsOpinion;
-				Set Arg1 "variety";
-				Set Arg2 0.06;
-				Function ChangeSelectedGuestsOpinion;
-				Set ArrivalBonus 15;
-				Set ModVar.full_moon_party.last_bonus 15;
-			End
-			If ( ModVar.full_moon_party.tier == 2 )
-				Set Arg1 0.18;
-				Function ChangeSelectedGuestsHappiness;
-				Set Arg1 "attractiveness";
-				Set Arg2 0.14;
-				Function ChangeSelectedGuestsOpinion;
-				Set Arg1 "variety";
-				Set Arg2 0.12;
-				Function ChangeSelectedGuestsOpinion;
-				Set ArrivalBonus 30;
-				Set ModVar.full_moon_party.last_bonus 30;
-			End
-			If ( ModVar.full_moon_party.tier == 3 )
-				Set Arg1 0.28;
-				Function ChangeSelectedGuestsHappiness;
-				Set Arg1 "attractiveness";
-				Set Arg2 0.22;
-				Function ChangeSelectedGuestsOpinion;
-				Set Arg1 "variety";
-				Set Arg2 0.18;
-				Function ChangeSelectedGuestsOpinion;
-				Set ArrivalBonus 50;
-				Set ModVar.full_moon_party.last_bonus 50;
-			End
+			Else
+				// Party finale: benefits on all guests (default selection = all guests)
+				If ( ModVar.full_moon_party.tier == 1 )
+					Set Arg1 0.10;
+					Function ChangeSelectedGuestsHappiness;
+					Set Arg1 "attractiveness";
+					Set Arg2 0.08;
+					Function ChangeSelectedGuestsOpinion;
+					Set Arg1 "variety";
+					Set Arg2 0.06;
+					Function ChangeSelectedGuestsOpinion;
+					Set ArrivalBonus 15;
+					Set ModVar.full_moon_party.last_bonus 15;
+					Set ModVar.bonus_expire_day GameDay;
+					Add ModVar.bonus_expire_day 1;
+				End
+				If ( ModVar.full_moon_party.tier == 2 )
+					Set Arg1 0.18;
+					Function ChangeSelectedGuestsHappiness;
+					Set Arg1 "attractiveness";
+					Set Arg2 0.14;
+					Function ChangeSelectedGuestsOpinion;
+					Set Arg1 "variety";
+					Set Arg2 0.12;
+					Function ChangeSelectedGuestsOpinion;
+					Set ArrivalBonus 30;
+					Set ModVar.full_moon_party.last_bonus 30;
+					Set ModVar.bonus_expire_day GameDay;
+					Add ModVar.bonus_expire_day 2;
+				End
+				If ( ModVar.full_moon_party.tier == 3 )
+					Set Arg1 0.28;
+					Function ChangeSelectedGuestsHappiness;
+					Set Arg1 "attractiveness";
+					Set Arg2 0.22;
+					Function ChangeSelectedGuestsOpinion;
+					Set Arg1 "variety";
+					Set Arg2 0.18;
+					Function ChangeSelectedGuestsOpinion;
+					Set ArrivalBonus 50;
+					Set ModVar.full_moon_party.last_bonus 50;
+					Set ModVar.bonus_expire_day GameDay;
+					Add ModVar.bonus_expire_day 3;
+				End
 
-			// Finale
-			If ( ModVar.has_stage == 1 )
+				// Finale
 				Set Arg1 "FM_MSG_PARTY_END";
 				Set Arg2 ModVar.stage_id;
 				Function NotifyPlayer;
+
+				Set Arg1 "ffffff";
+				Set Arg2 0.35;
+				Set Arg3 2;
+				Function FlashScreen;
+
+				Set ModVar.bonus_active 1;
+
+				Set ModVar.full_moon_party.status 0;
+				Set ModVar.full_moon_party.tier 0;
+				Set ModVar.full_moon_party.party_day 0;
+				Set ModVar.report_pending 1;
+
+				ChangeState STATE_IDLE;
 			End
-
-			Set Arg1 "ffffff";
-			Set Arg2 0.35;
-			Set Arg3 2;
-			Function FlashScreen;
-
-			Set ModVar.bonus_active 1;
-			Set ModVar.bonus_expire_day GameDay;
-			Add ModVar.bonus_expire_day 1;
-
-			Set ModVar.full_moon_party.status 0;
-			Set ModVar.full_moon_party.tier 0;
-			Set ModVar.full_moon_party.party_day 0;
-			Set ModVar.report_pending 1;
-
-			ChangeState STATE_IDLE;
 		End
 	End
 

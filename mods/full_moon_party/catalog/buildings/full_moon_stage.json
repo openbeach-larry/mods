@@ -50,7 +50,7 @@
   "operation": {
     "guest_capacity": 60,
     "opening_hours": "allhours",
-    "max_instances": 3,
+    "max_instances": 1,
     "max_queue": 24,
     "attractor": "full_moon_party",
     "power": 400,
