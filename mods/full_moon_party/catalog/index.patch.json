@@ -1,0 +1,10 @@
+{
+  "format": "obl.catalog_index_patch",
+  "version": 1,
+  "add": {
+    "commodity_families": ["full_moon_party"],
+    "commodities": ["full_moon_pass"],
+    "guest_needs": ["full_moon_party"],
+    "buildings": ["full_moon_stage"]
+  }
+}

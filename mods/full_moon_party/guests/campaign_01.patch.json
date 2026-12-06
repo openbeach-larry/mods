@@ -1,0 +1,126 @@
+{
+  "format": "obl.json_patch",
+  "version": 1,
+  "ops": [
+    {
+      "op": "merge",
+      "path": "/types[key=fsunbather]",
+      "value": {
+        "preferences": {
+          "full_moon_party": [
+            0.0005,
+            0.001
+          ]
+        },
+        "max": {
+          "full_moon_party": 6
+        }
+      }
+    },
+    {
+      "op": "merge",
+      "path": "/types[key=fboozer]",
+      "value": {
+        "preferences": {
+          "full_moon_party": [
+            0.0005,
+            0.001
+          ]
+        },
+        "max": {
+          "full_moon_party": 6
+        }
+      }
+    },
+    {
+      "op": "merge",
+      "path": "/types[key=fsporty]",
+      "value": {
+        "preferences": {
+          "full_moon_party": [
+            0.0005,
+            0.001
+          ]
+        },
+        "max": {
+          "full_moon_party": 6
+        }
+      }
+    },
+    {
+      "op": "merge",
+      "path": "/types[key=fgreedy]",
+      "value": {
+        "preferences": {
+          "full_moon_party": [
+            0.0005,
+            0.001
+          ]
+        },
+        "max": {
+          "full_moon_party": 6
+        }
+      }
+    },
+    {
+      "op": "merge",
+      "path": "/types[key=msunbather]",
+      "value": {
+        "preferences": {
+          "full_moon_party": [
+            0.0005,
+            0.001
+          ]
+        },
+        "max": {
+          "full_moon_party": 6
+        }
+      }
+    },
+    {
+      "op": "merge",
+      "path": "/types[key=mboozer]",
+      "value": {
+        "preferences": {
+          "full_moon_party": [
+            0.0005,
+            0.001
+          ]
+        },
+        "max": {
+          "full_moon_party": 6
+        }
+      }
+    },
+    {
+      "op": "merge",
+      "path": "/types[key=msporty]",
+      "value": {
+        "preferences": {
+          "full_moon_party": [
+            0.0005,
+            0.001
+          ]
+        },
+        "max": {
+          "full_moon_party": 6
+        }
+      }
+    },
+    {
+      "op": "merge",
+      "path": "/types[key=mgreedy]",
+      "value": {
+        "preferences": {
+          "full_moon_party": [
+            0.0005,
+            0.001
+          ]
+        },
+        "max": {
+          "full_moon_party": 6
+        }
+      }
+    }
+  ]
+}
