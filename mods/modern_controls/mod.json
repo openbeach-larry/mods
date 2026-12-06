@@ -1,0 +1,27 @@
+{
+  "format": "obl.mod",
+  "version": 1,
+  "id": "modern_controls",
+  "title": "Modern Controls",
+  "description": "Pan the camera with WASD (keeping Arrow keys), zoom with Q and E (keeping PageUp/PageDown), and set game speed directly with 1, 2, 3. Moves the Scenery panel hotkey from S to C.",
+  "mod_version": "1.0.0",
+  "packs": ["base", "l0"],
+  "scope": "presentation",
+  "engine_min": "1.14.0",
+  "api": 1,
+  "license": "MIT",
+  "actions": [
+    { "id": "speed_1", "label": "Game speed 1 (Normal)", "keys": "Digit1" },
+    { "id": "speed_2", "label": "Game speed 2 (Fast)", "keys": "Digit2" },
+    { "id": "speed_3", "label": "Game speed 3 (Fastest)", "keys": "Digit3" }
+  ],
+  "bindings": {
+    "camera.up": ["W", "Up"],
+    "camera.left": ["A", "Left"],
+    "camera.down": ["S", "Down"],
+    "camera.right": ["D", "Right"],
+    "camera.zoom_in": ["E", "PageUp"],
+    "camera.zoom_out": ["Q", "PageDown"],
+    "panel.scenery": ["C"]
+  }
+}
