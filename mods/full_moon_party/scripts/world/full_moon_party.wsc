@@ -134,8 +134,8 @@ State STATE_IDLE
 						Set ModVar.full_moon_party.last_bonus 0;
 						Add ModVar.full_moon_party.parties_hosted 1;
 
-						// Vanilla night soundtrack placeholder (custom audio optional)
-						Set Arg1 "night1.mp3";
+						// Cue the custom Full Moon Party night track
+						Set Arg1 "night-full_moon.mp3";
 						Function PlayMusic;
 
 						// Surge the Full Moon Party guest need on all guests (default selection)

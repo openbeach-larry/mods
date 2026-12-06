@@ -25,5 +25,5 @@ Host unforgettable night beach parties on your island resort.
 ## Notes
 
 - The stage is lit at night like the game's own buildings. The fireworks are drawn by a presentation script (`scripts/presentation/fireworks.lua`, mod API 1) after the night lighting, so they shine at full brightness above the stage.
-- Custom party music is optional; the mod currently cues a standard night playlist track (`night1.mp3`) when a party starts.
-- All artwork, sprites, scripts, and data in this mod are original and licensed under `CC-BY-4.0`.
+- Includes a custom night house track (`music/night-full_moon.mp3`) that cues automatically when a party starts and joins the resort's night playlist.
+- All artwork, sprites, audio, scripts, and data in this mod are original and licensed under `CC-BY-4.0`.
