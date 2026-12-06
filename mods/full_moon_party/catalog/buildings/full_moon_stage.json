@@ -1,0 +1,789 @@
+{
+  "format": "obl.building",
+  "version": 2,
+  "key": "full_moon_stage",
+  "name": "BUILDING_NAME_FULL_MOON_STAGE",
+  "category": "leisure",
+  "scenarios": "all",
+  "behavior": "none",
+  "sprite": "full_moon_stage",
+  "icon_sprite": "full_moon_stage_icon",
+  "icon_locked_sprite": "full_moon_stage_icon_locked",
+  "preview_sprite": "full_moon_stage_preview",
+  "menu": "BeachdiscoInfo",
+  "requires": "rep",
+  "cost": {
+    "build": 4500,
+    "refund": 3000
+  },
+  "construction": {
+    "build_time": 4,
+    "demolish_time": 4,
+    "max_builders": 6,
+    "anim": "stage_construct"
+  },
+  "size": [
+    8,
+    8
+  ],
+  "build_on": [
+    "land",
+    "beach"
+  ],
+  "baseplates": [
+    8
+  ],
+  "points": {
+    "serve": [
+      0,
+      0
+    ],
+    "staff": [
+      0,
+      0
+    ],
+    "entrance": [
+      0,
+      0
+    ]
+  },
+  "operation": {
+    "guest_capacity": 60,
+    "opening_hours": "allhours",
+    "max_instances": 3,
+    "max_queue": 24,
+    "attractor": "full_moon_party",
+    "power": 400,
+    "staff": {
+      "types": [],
+      "max": 0
+    }
+  },
+  "commodities": [
+    {
+      "commodity": "full_moon_pass",
+      "intensity": [
+        0.95,
+        0.95
+      ],
+      "daily_intensity_factor": 0.99,
+      "price": 12.0,
+      "daily_price_factor": 0.98,
+      "cost": 4.0
+    }
+  ],
+  "failure": {
+    "average_time": 6.0,
+    "percent": 10,
+    "age": 2
+  },
+  "guest_use_script": "full_moon_dance",
+  "footprint": {
+    "size": [
+      8,
+      8
+    ],
+    "layers": {
+      "placement": [
+        [
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          }
+        ],
+        [
+          {
+            "margin": 1
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "margin": 1
+          }
+        ],
+        [
+          {
+            "margin": 1
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "margin": 1
+          }
+        ],
+        [
+          {
+            "margin": 1
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "margin": 1
+          }
+        ],
+        [
+          {
+            "margin": 1
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "margin": 1
+          }
+        ],
+        [
+          {
+            "margin": 1
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "margin": 1
+          }
+        ],
+        [
+          {
+            "margin": 1
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "margin": 1
+          }
+        ],
+        [
+          {
+            "margin": 1
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "margin": 1
+          }
+        ],
+        [
+          {
+            "margin": 1
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "terrain": 2
+          },
+          {
+            "margin": 1
+          }
+        ],
+        [
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          },
+          {
+            "margin": 1
+          }
+        ]
+      ],
+      "work": [
+        [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "terrain": 1
+          }
+        ],
+        [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "terrain": 1
+          }
+        ],
+        [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "terrain": 1
+          },
+          {},
+          {
+            "terrain": 1
+          },
+          {},
+          {
+            "terrain": 1
+          },
+          {
+            "terrain": 1
+          },
+          {},
+          {}
+        ]
+      ],
+      "depth": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

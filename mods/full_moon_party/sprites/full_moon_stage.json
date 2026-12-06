@@ -1,0 +1,94 @@
+{
+  "format": "obl.sprite",
+  "version": 1,
+  "name": "full_moon_stage",
+  "kind": "building",
+  "pixels": "indexed",
+  "palettes": "full_moon_stage.palettes.png",
+  "palette_colors": 256,
+  "palette_count": 1,
+  "animations": [
+    {
+      "name": "color",
+      "directions": 4,
+      "frames": 1,
+      "size": [
+        458,
+        344
+      ],
+      "hotspot": [
+        -229,
+        -336
+      ],
+      "sheets": [
+        "full_moon_stage/color.png"
+      ],
+      "columns": 4,
+      "unique_frames": 4,
+      "plane": "color"
+    },
+    {
+      "name": "depth",
+      "directions": 4,
+      "frames": 1,
+      "size": [
+        458,
+        344
+      ],
+      "hotspot": [
+        -229,
+        -336
+      ],
+      "sheets": [
+        "full_moon_stage/depth.png"
+      ],
+      "columns": 4,
+      "unique_frames": 4,
+      "plane": "depth"
+    },
+    {
+      "name": "lightmap",
+      "directions": 4,
+      "frames": 1,
+      "size": [
+        458,
+        344
+      ],
+      "hotspot": [
+        -229,
+        -336
+      ],
+      "sheets": [
+        "full_moon_stage/lightmap_1.png"
+      ],
+      "columns": 4,
+      "unique_frames": 4,
+      "plane": "light"
+    },
+    {
+      "name": "pick",
+      "directions": 4,
+      "frames": 1,
+      "size": [
+        458,
+        344
+      ],
+      "hotspot": [
+        -229,
+        -336
+      ],
+      "sheets": [
+        "full_moon_stage/pick_2.png"
+      ],
+      "columns": 4,
+      "unique_frames": 4,
+      "plane": "pick"
+    }
+  ],
+  "depth_extents": [
+    243,
+    255,
+    255,
+    243
+  ]
+}

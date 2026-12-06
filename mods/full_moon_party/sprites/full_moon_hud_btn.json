@@ -1,0 +1,30 @@
+{
+  "format": "obl.sprite",
+  "version": 1,
+  "name": "full_moon_hud_btn",
+  "kind": "ui",
+  "pixels": "indexed",
+  "palettes": "full_moon_hud_btn.palettes.png",
+  "palette_colors": 256,
+  "palette_count": 1,
+  "animations": [
+    {
+      "name": "full_moon_hud_btn",
+      "directions": 3,
+      "frames": 1,
+      "size": [
+        43,
+        43
+      ],
+      "hotspot": [
+        0,
+        0
+      ],
+      "sheets": [
+        "full_moon_hud_btn/full_moon_hud_btn.png"
+      ],
+      "columns": 3,
+      "unique_frames": 3
+    }
+  ]
+}

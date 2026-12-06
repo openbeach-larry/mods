@@ -1,0 +1,13 @@
+{
+  "format": "obl.object_script_vocabulary_patch",
+  "version": 1,
+  "states": [
+    "STATE_FM_ENTER_FLOOR",
+    "STATE_FM_DANCE_LOOP",
+    "STATE_FM_FINISH"
+  ],
+  "messages": [
+    "MT_FM_NEXT_MOVE",
+    "MT_FM_DONE"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "format": "obl.sprite",
+  "version": 1,
+  "name": "full_moon_stage_icon_locked",
+  "kind": "ui",
+  "pixels": "indexed",
+  "palettes": "full_moon_stage_icon_locked.palettes.png",
+  "palette_colors": 256,
+  "palette_count": 1,
+  "animations": [
+    {
+      "name": "full_moon_stage_icon_locked",
+      "directions": 1,
+      "frames": 1,
+      "size": [
+        55,
+        37
+      ],
+      "hotspot": [
+        0,
+        0
+      ],
+      "sheets": [
+        "full_moon_stage_icon_locked/full_moon_stage_icon_locked.png"
+      ],
+      "columns": 1,
+      "unique_frames": 1
+    }
+  ]
+}

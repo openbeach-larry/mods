@@ -1,0 +1,30 @@
+{
+  "format": "obl.sprite",
+  "version": 1,
+  "name": "full_moon_stage_lights",
+  "kind": "object_variants",
+  "pixels": "indexed",
+  "palettes": "full_moon_stage_lights.palettes.png",
+  "palette_colors": 64,
+  "palette_count": 1,
+  "animations": [
+    {
+      "name": "full_moon_stage_lights",
+      "directions": 1,
+      "frames": 8,
+      "size": [
+        458,
+        344
+      ],
+      "hotspot": [
+        -229,
+        -336
+      ],
+      "sheets": [
+        "full_moon_stage_lights/full_moon_stage_lights.png"
+      ],
+      "columns": 8,
+      "unique_frames": 8
+    }
+  ]
+}
