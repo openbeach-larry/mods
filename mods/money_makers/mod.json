@@ -1,0 +1,20 @@
+{
+  "format": "obl.mod",
+  "version": 1,
+  "id": "money_makers",
+  "title": "Money Makers",
+  "description": "Ranks buildings by daily and cumulative profit or income, highlights loss makers, and focuses any building on click.",
+  "mod_version": "1.0.0",
+  "packs": ["base", "l0"],
+  "scope": "presentation",
+  "api": 1,
+  "engine_min": "1.18.0",
+  "license": "MIT",
+  "actions": [
+    {
+      "id": "toggle_panel",
+      "label": "Toggle Money Makers",
+      "keys": "F6"
+    }
+  ]
+}
