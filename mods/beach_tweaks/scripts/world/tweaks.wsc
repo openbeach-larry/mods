@@ -1,0 +1,92 @@
+#obl-script 1 world
+// Applies the new-game choices. Every option keeps the scenario's own rule at its default. A loaded save enters
+// STATE_WORLD_STARTUP again and reads the values that save recorded; the effects below are saved world state, so a load
+// does not apply them twice.
+State STATE_WORLD_STARTUP
+	OnEntry
+		If ( ModOption.breakdowns == 0 )
+			Function NoBreakDowns;
+		End
+		If ( ModOption.litter == 0 )
+			Function NoLitter;
+		End
+		If ( ModOption.hazards == 0 )
+			Set Arg1 "sharks";
+			Set Arg2 1;
+			Function SuppressDisaster;
+			Set Arg1 "water_contamination";
+			Set Arg2 1;
+			Function SuppressDisaster;
+			Set Arg1 "beer_shortage";
+			Set Arg2 1;
+			Function SuppressDisaster;
+			Set Arg1 "lightning";
+			Set Arg2 1;
+			Function SuppressDisaster;
+			Set Arg1 "strike";
+			Set Arg2 1;
+			Function SuppressDisaster;
+		End
+		If ( ModOption.weather == 0 )
+			Set Arg1 "normal";
+			Set Arg2 720;
+			Function SetWeather;
+			Set Arg1 1;
+			Function SetWeatherPaused;
+		End
+		If ( ModOption.start_cash == 1 )
+			Add PlayerCash 10000;
+		End
+		If ( ModOption.start_cash == 2 )
+			Add PlayerCash 25000;
+		End
+		If ( ModOption.start_cash == 3 )
+			Add PlayerCash 50000;
+		End
+		If ( ModOption.start_cash == 4 )
+			Add PlayerCash 100000;
+		End
+		If ( ModOption.arrivals == 1 )
+			Set ArrivalBonus 50;
+		End
+		If ( ModOption.arrivals == 2 )
+			Set ArrivalBonus 100;
+		End
+		If ( ModOption.arrivals == 3 )
+			Set ArrivalBonus 200;
+		End
+		If ( ModOption.gender == 1 )
+			Set ArrivalGenderBias 30;
+		End
+		If ( ModOption.gender == 2 )
+			Set Var0 0;
+			Minus Var0 30;
+			Set ArrivalGenderBias Var0;
+		End
+		If ( ModOption.unlock_all == 1 )
+			Function UnlockAllBuildings;
+			Function DisableBuildTree;
+		End
+		ChangeState STATE_PLAYING;
+	End
+	OnUpdate
+	End
+	OnExit
+	End
+End
+
+State STATE_PLAYING
+	OnEntry
+	End
+	OnUpdate
+	End
+	OnEvent DayStarted
+		If ( ModOption.daily_income > 0 )
+			Set Var0 ModOption.daily_income;
+			Multiply Var0 2500;
+			Add PlayerCash Var0;
+		End
+	End
+	OnExit
+	End
+End
