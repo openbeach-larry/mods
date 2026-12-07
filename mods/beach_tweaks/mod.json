@@ -3,13 +3,42 @@
   "version": 1,
   "id": "beach_tweaks",
   "title": "Beach Tweaks",
-  "description": "Choose whether buildings break down. Set it on the New game options screen after pressing Play. Off by default. A running or saved game keeps its choice.",
-  "mod_version": "2.0.0",
+  "description": "A calmer or busier resort: choose breakdowns, hazards, weather, litter, cash, arrivals, guest mix and the build order before a new game.",
+  "mod_version": "2.1.0",
   "packs": ["base", "l0"],
   "scope": "world",
   "engine_min": "1.18.0",
   "license": "MIT",
   "world_options": [
-    { "id": "breakdowns", "type": "toggle", "label": "Building breakdowns", "hint": "Off: buildings never break down.", "default": false }
+    { "id": "breakdowns", "type": "toggle", "label": "Building breakdowns", "hint": "Off: buildings never break down.", "default": false },
+    { "id": "hazards", "type": "toggle", "label": "Hazards", "hint": "Off: no sharks, bad water, beer, storms.", "default": true },
+    { "id": "weather", "type": "toggle", "label": "Bad weather", "hint": "Off: no heat waves, rain or storms.", "default": true },
+    { "id": "litter", "type": "toggle", "label": "Litter", "hint": "Off: guests leave no litter.", "default": true },
+    { "id": "start_cash", "type": "choice", "label": "Starting cash", "hint": "Extra cash on top of the scenario's own.", "default": "scenario", "options": [
+      { "value": "scenario", "label": "Scenario" },
+      { "value": "10000", "label": "+10,000" },
+      { "value": "25000", "label": "+25,000" },
+      { "value": "50000", "label": "+50,000" },
+      { "value": "100000", "label": "+100,000" }
+    ] },
+    { "id": "daily_income", "type": "choice", "label": "Daily allowance", "hint": "Extra cash every midnight.", "default": "off", "options": [
+      { "value": "off", "label": "Off" },
+      { "value": "2500", "label": "2,500" },
+      { "value": "5000", "label": "5,000" },
+      { "value": "7500", "label": "7,500" },
+      { "value": "10000", "label": "10,000" }
+    ] },
+    { "id": "arrivals", "type": "choice", "label": "Guest arrivals", "hint": "Guests per boat.", "default": "scenario", "options": [
+      { "value": "scenario", "label": "Scenario" },
+      { "value": "half_more", "label": "+50%" },
+      { "value": "double", "label": "Double" },
+      { "value": "triple", "label": "Triple" }
+    ] },
+    { "id": "gender", "type": "choice", "label": "Guest mix", "hint": "Which sex arrives more often.", "default": "balanced", "options": [
+      { "value": "balanced", "label": "Balanced" },
+      { "value": "women", "label": "More women" },
+      { "value": "men", "label": "More men" }
+    ] },
+    { "id": "unlock_all", "type": "toggle", "label": "All buildings unlocked", "hint": "On: adds locked buildings, no build order.", "default": false }
   ]
 }
