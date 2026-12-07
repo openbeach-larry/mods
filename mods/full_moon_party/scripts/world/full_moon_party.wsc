@@ -8,6 +8,12 @@
 // breakdowns) use RandomInt and are mitigated by cleaners, security, and
 // mechanics. Benefits (happiness, attractiveness, variety, multi-day arrival
 // bonus) and a morning report arrive after the party.
+//
+// ModVar.full_moon_party.feedback holds the last player-action outcome so the
+// planner dialog can show it in-panel (scripts/presentation/panel_status.lua):
+// 0 none, 1 booked, 2 not enough cash (cost in feedback_cost), 3 no stage,
+// 4 already booked, 5 hour set, 6 hour locked, 7 cancelled, 8 nothing to cancel,
+// 9 cannot cancel live, 10 party started, 11 party ended, 12 stage gone.
 
 State STATE_WORLD_STARTUP
 	OnEntry
@@ -35,9 +41,11 @@ State STATE_IDLE
 	OnEvent ModAction set_hour
 		If ( ModVar.full_moon_party.status == 0 )
 			Set ModVar.full_moon_party.start_hour EventValue;
+			Set ModVar.full_moon_party.feedback 5;
 			Set Arg1 "FM_MSG_HOUR_SET";
 			Function NotifyPlayer;
 		Else
+			Set ModVar.full_moon_party.feedback 6;
 			Set Arg1 "FM_MSG_LOCKED_HOUR";
 			Function NotifyPlayer;
 		End
@@ -45,12 +53,14 @@ State STATE_IDLE
 
 	OnEvent ModAction book_party
 		If ( ModVar.full_moon_party.status != 0 )
+			Set ModVar.full_moon_party.feedback 4;
 			Set Arg1 "FM_MSG_ALREADY_BOOKED";
 			Function NotifyPlayer;
 		Else
 			Set Arg1 "full_moon_stage";
 			Function FindBuildingByKey;
 			If ( Result < 0 )
+				Set ModVar.full_moon_party.feedback 3;
 				Set Arg1 "FM_MSG_NO_STAGE";
 				Function NotifyPlayer;
 			Else
@@ -63,6 +73,8 @@ State STATE_IDLE
 					Set Var0 5500;
 				End
 				If ( PlayerCash < Var0 )
+					Set ModVar.full_moon_party.feedback 2;
+					Set ModVar.full_moon_party.feedback_cost Var0;
 					Set Arg1 "FM_MSG_NO_CASH";
 					Function NotifyPlayer;
 				Else
@@ -75,6 +87,7 @@ State STATE_IDLE
 					If ( GameTime >= ModVar.full_moon_party.start_hour )
 						Add ModVar.full_moon_party.party_day 1;
 					End
+					Set ModVar.full_moon_party.feedback 1;
 					Set Arg1 "FM_MSG_BOOKED";
 					Set Arg2 Var9;
 					Function NotifyPlayer;
@@ -93,6 +106,7 @@ State STATE_IDLE
 				Set Var0 2750;
 			End
 			// Notify before BookCost/BookIncome writes Arg2
+			Set ModVar.full_moon_party.feedback 7;
 			Set Arg1 "FM_MSG_CANCELLED";
 			Function NotifyPlayer;
 			Set Arg1 Var0;
@@ -102,6 +116,7 @@ State STATE_IDLE
 			Set ModVar.full_moon_party.tier 0;
 			Set ModVar.full_moon_party.party_day 0;
 		Else
+			Set ModVar.full_moon_party.feedback 8;
 			Set Arg1 "FM_MSG_NOTHING_TO_CANCEL";
 			Function NotifyPlayer;
 		End
@@ -117,12 +132,14 @@ State STATE_IDLE
 						Set ModVar.full_moon_party.status 0;
 						Set ModVar.full_moon_party.tier 0;
 						Set ModVar.full_moon_party.party_day 0;
+						Set ModVar.full_moon_party.feedback 12;
 						Set Arg1 "FM_MSG_STAGE_GONE";
 						Function NotifyPlayer;
 					Else
 						Set ModVar.stage_id Result;
 						Set ModVar.has_stage 1;
 						Set ModVar.full_moon_party.status 2;
+						Set ModVar.full_moon_party.feedback 10;
 						Set ModVar.hours_left ModVar.full_moon_party.tier;
 						Add ModVar.hours_left 1;
 						Set ModVar.full_moon_party.last_tier ModVar.full_moon_party.tier;
@@ -194,16 +211,19 @@ State STATE_PARTY_ACTIVE
 	End
 
 	OnEvent ModAction set_hour
+		Set ModVar.full_moon_party.feedback 6;
 		Set Arg1 "FM_MSG_LOCKED_HOUR";
 		Function NotifyPlayer;
 	End
 
 	OnEvent ModAction book_party
+		Set ModVar.full_moon_party.feedback 4;
 		Set Arg1 "FM_MSG_ALREADY_BOOKED";
 		Function NotifyPlayer;
 	End
 
 	OnEvent ModAction cancel_party
+		Set ModVar.full_moon_party.feedback 9;
 		Set Arg1 "FM_MSG_CANNOT_CANCEL_ACTIVE";
 		Function NotifyPlayer;
 	End
@@ -217,6 +237,7 @@ State STATE_PARTY_ACTIVE
 			Set ModVar.full_moon_party.tier 0;
 			Set ModVar.full_moon_party.party_day 0;
 			Set ModVar.hours_left 0;
+			Set ModVar.full_moon_party.feedback 12;
 			Set Arg1 "FM_MSG_STAGE_GONE";
 			Function NotifyPlayer;
 			ChangeState STATE_IDLE;
@@ -397,6 +418,7 @@ State STATE_PARTY_ACTIVE
 				Set ModVar.full_moon_party.status 0;
 				Set ModVar.full_moon_party.tier 0;
 				Set ModVar.full_moon_party.party_day 0;
+				Set ModVar.full_moon_party.feedback 11;
 				Set ModVar.report_pending 1;
 
 				ChangeState STATE_IDLE;
