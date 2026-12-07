@@ -4,7 +4,7 @@ Host unforgettable night beach parties on your island resort.
 
 ## Requirements
 
-- **OpenBeach 1.18.0** or newer
+- **OpenBeach 1.19.0** or newer
 - **Pack:** `base`
 
 ## How to Play

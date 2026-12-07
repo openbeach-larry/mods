@@ -4,10 +4,10 @@
   "id": "full_moon_party",
   "title": "Full Moon Party",
   "description": "Build the Full Moon Stage and host night beach parties (Small, Big, or Legendary) with fireworks, dancing crowds, arrival boosts, and morning reports.",
-  "mod_version": "1.0.0",
+  "mod_version": "1.0.1",
   "packs": ["base"],
   "scope": "world",
-  "engine_min": "1.18.0",
+  "engine_min": "1.19.0",
   "api": 1,
   "license": "CC-BY-4.0",
   "world_actions": [
